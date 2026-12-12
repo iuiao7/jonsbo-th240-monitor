@@ -1,0 +1,40 @@
+[package]
+name = "jonsbo-th240-monitor"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight portable Windows tray monitor for JONSBO TH-240 CPU temperature display"
+license = "MIT"
+build = "build.rs"
+
+[[bin]]
+name = "jonsbo-th240-monitor"
+path = "src/main.rs"
+test = false # Windows binary embeds requireAdministrator manifest; unit tests live in the library target.
+
+[dependencies]
+windows-targets = "0.52"
+
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_System_Registry",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "unwind"
